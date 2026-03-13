@@ -21,12 +21,9 @@ public class BaseTest {
     public void setup() {
         playwright = Playwright.create();
 
-        boolean headless = Boolean.parseBoolean(
-                System.getenv().getOrDefault("HEADLESS", "false")
-        );
 
         browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions().setHeadless(headless)
+                new BrowserType.LaunchOptions().setHeadless(true)
         );
 
         context = browser.newContext();

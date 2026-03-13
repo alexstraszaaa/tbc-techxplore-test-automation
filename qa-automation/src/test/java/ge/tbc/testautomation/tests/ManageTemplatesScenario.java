@@ -13,7 +13,8 @@ public class ManageTemplatesScenario extends BaseTest {
 
     @Test(priority = 2)
     public void activateAnnual(){
-     templatesSteps.activateAnnualSummary();
+     templatesSteps.activateAnnualSummary()
+             .validateAnnualIsActivated();
      page.pause();
     }
 
