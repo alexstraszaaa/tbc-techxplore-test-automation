@@ -16,7 +16,7 @@ public class TemplatesPage {
                 new Locator.FilterOptions().setHasText("Quarterly Report"));
         this.annual = page.locator("p-card").filter(
                 new Locator.FilterOptions().setHasText("Annual Summary"));
-        this.annualActivateButton = quarterlyReport.getByRole(AriaRole.BUTTON,
+        this.annualActivateButton = annual.getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Activate"));
         this.quarterlyDeleteButton = quarterlyReport.locator("button:has(.pi-trash)");
     }

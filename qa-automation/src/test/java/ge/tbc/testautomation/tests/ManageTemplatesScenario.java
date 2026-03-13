@@ -12,9 +12,15 @@ public class ManageTemplatesScenario extends BaseTest {
     }
 
     @Test(priority = 2)
-    public void pauseQuarterly(){
-     templatesSteps.pauseQuarterlyReportTemplate();
+    public void activateAnnual(){
+     templatesSteps.activateAnnualSummary();
      page.pause();
+    }
+
+    @Test (priority = 3)
+    public void deleteQuarterlyReport() {
+        templatesSteps.removeQuarterlyReport();
+        page.pause();
     }
 
 }

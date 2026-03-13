@@ -14,4 +14,12 @@ public class TemplatesSteps {
         templatesPage.annualActivateButton.click();
         return this;
     }
+
+    public TemplatesSteps removeQuarterlyReport(){
+        templatesPage.quarterlyDeleteButton.click();
+        return this;
+    }
+
+
+
 }
