@@ -9,6 +9,8 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
+import java.util.List;
+
 public class DeclarationSteps {
 
     private final AuthApi authApi = new AuthApi();
@@ -35,20 +37,30 @@ public class DeclarationSteps {
 
     public void createDeclaration() {
 
-        int randomMonth = java.util.concurrent.ThreadLocalRandom
-                .current()
-                .nextInt(1, 12);
+        Response listResponse =
+                declarationApi.getDeclarations(1, token);
+
+        List<Integer> usedMonths =
+                listResponse.jsonPath().getList("month");
+
+        int monthToCreate = 1;
+
+        for (int i = 1; i <= 12; i++) {
+            if (!usedMonths.contains(i)) {
+                monthToCreate = i;
+                break;
+            }
+        }
 
         CreateDeclarationRequest request =
-                new CreateDeclarationRequest(randomMonth, 2026);
+                new CreateDeclarationRequest(monthToCreate, 2026);
 
         Response response =
                 declarationApi.createDeclaration(1, request, token);
 
-        response.then().statusCode(201).log().all();
+        response.then().log().all().statusCode(201);
 
-        declarationId =
-                response.then().extract().path("id");
+        declarationId = response.then().extract().path("id");
 
         Assert.assertTrue(declarationId > 0);
     }
@@ -58,12 +70,6 @@ public class DeclarationSteps {
         Assert.assertTrue(declarationId > 0);
     }
 
-    @Step("Get declaration list")
-    public void getDeclarationList() {
-        declarationApi.getDeclarations(1,token)
-                .then()
-                .statusCode(200);
-    }
 
     @Step("Verify declaration exists in list")
     public void verifyDeclarationInList() {

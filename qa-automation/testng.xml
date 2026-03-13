@@ -6,7 +6,12 @@
         <classes>
             <class name="ge.tbc.testautomation.tests.NewDeclarationScenario"/>
             <class name="ge.tbc.testautomation.tests.ManageTemplatesScenario"/>
+            <class name="ge.tbc.testautomation.apitests.CreateDeclarationApiTests"/>
+            <class name="ge.tbc.testautomation.apitests.DeclarationListApiTests"/>
+            <class name="ge.tbc.testautomation.apitests.DeclarationWorkflowApiTests"/>
+
+
         </classes>
     </test>
 
-</suite> 
+</suite>
