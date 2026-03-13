@@ -5,7 +5,8 @@
     <test name="DeclarationTests">
         <classes>
             <class name="ge.tbc.testautomation.tests.NewDeclarationScenario"/>
+            <class name="ge.tbc.testautomation.tests.ManageTemplatesScenario"/>
         </classes>
     </test>
 
-</suite>
+</suite> 

@@ -1,63 +1,109 @@
 package ge.tbc.testautomation.steps.apiSteps;
 
+import ge.tbc.testautomation.api.AuthApi;
 import ge.tbc.testautomation.api.DeclarationApi;
 import ge.tbc.testautomation.models.request.CreateDeclarationRequest;
+import ge.tbc.testautomation.models.request.LoginRequest;
+import ge.tbc.testautomation.models.response.AuthResponse;
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
 import org.testng.Assert;
 
 public class DeclarationSteps {
-    private final DeclarationApi declarationApi =
-            new DeclarationApi();
 
-    public int createDeclaration(int companyId,String token){
+    private final AuthApi authApi = new AuthApi();
+    private final DeclarationApi declarationApi = new DeclarationApi();
 
-        CreateDeclarationRequest request =
-                new CreateDeclarationRequest(5,2024);
+    private static String token;
+    private static int declarationId;
 
-        int declarationId =
-                declarationApi.createDeclaration(companyId,request,token)
+    @Step("Login and store token")
+    public void loginAndStoreToken() {
+
+        LoginRequest request =
+                new LoginRequest("owner@mail.com","Owner123!");
+
+        AuthResponse response =
+                authApi.login(request)
                         .then()
                         .statusCode(200)
                         .extract()
-                        .path("id");
+                        .as(AuthResponse.class);
 
-        Assert.assertTrue(declarationId>0);
-
-        return declarationId;
+        token = response.getAccessToken();
     }
 
-    public void verifyDeclarationList(int companyId,
-                                      int declarationId,
-                                      String token){
+    public void createDeclaration() {
+
+        int randomMonth = java.util.concurrent.ThreadLocalRandom
+                .current()
+                .nextInt(1, 12);
+
+        CreateDeclarationRequest request =
+                new CreateDeclarationRequest(randomMonth, 2026);
+
+        Response response =
+                declarationApi.createDeclaration(1, request, token);
+
+        response.then().statusCode(201).log().all();
+
+        declarationId =
+                response.then().extract().path("id");
+
+        Assert.assertTrue(declarationId > 0);
+    }
+
+    @Step("Verify declaration created")
+    public void verifyDeclarationCreated() {
+        Assert.assertTrue(declarationId > 0);
+    }
+
+    @Step("Get declaration list")
+    public void getDeclarationList() {
+        declarationApi.getDeclarations(1,token)
+                .then()
+                .statusCode(200);
+    }
+
+    @Step("Verify declaration exists in list")
+    public void verifyDeclarationInList() {
 
         String response =
-                declarationApi.getDeclarations(companyId,token)
+                declarationApi.getDeclarations(1,token)
                         .then()
-                        .statusCode(200)
                         .extract()
                         .asString();
 
-        Assert.assertTrue(
-                response.contains(String.valueOf(declarationId))
-        );
+        Assert.assertTrue(response.contains(String.valueOf(declarationId)));
     }
 
-    public void calculateDeclaration(int companyId,
-                                     int declarationId,
-                                     String token){
+    @Step("Calculate declaration")
+    public void calculateDeclaration() {
 
-        declarationApi.calculateDeclaration(
-                        companyId,declarationId,token)
+        declarationApi.calculateDeclaration(1, declarationId, token)
                 .then()
-                .statusCode(200);
+                .statusCode(200)
+                .log()
+                .all();
     }
 
-    public void submitDeclaration(int companyId,
-                                  int declarationId,
-                                  String token){
+    @Step("Submit declaration")
+    public void submitDeclaration() {
 
-        declarationApi.submitDeclaration(
-                        companyId,declarationId,token)
+        declarationApi.submitDeclaration(1, declarationId, token)
                 .then()
-                .statusCode(200);
+                .statusCode(200)
+                .log()
+                .all();
+    }
+
+    @Step("Get declarations list")
+    public void getDeclarationsList() {
+
+        declarationApi.getDeclarations(1, token)
+                .then()
+                .statusCode(200)
+                .log()
+                .all();
     }
 }
