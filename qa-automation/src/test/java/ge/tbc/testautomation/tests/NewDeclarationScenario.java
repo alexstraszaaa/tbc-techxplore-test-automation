@@ -18,21 +18,31 @@ public class NewDeclarationScenario extends BaseTest {
                 .fillTotalExpenses("4000")
                 .fillVatCollected("1800")
                 .fillVatPaid("400")
+                .validateNetProfitCalculation()
                 .openDeclarationTypeDropdown()
-                .chooseDeclarationType("Monthly")
-                .continueToReviewPage();
+                .chooseDeclarationType("Monthly");
+
         page.pause();
     }
 
     @Test(priority = 3)
+    public void navigateToReviewPage(){
+        declarationDetailsSteps.continueToReviewPage();
+        reviewDeclarationSteps.validateTotalPayableAmount();
+    }
+
+
+    @Test(priority = 4)
     public void saveASTemplate() {
         reviewDeclarationSteps.checkSaveAsTemplate();
 
     }
 
-    @Test(priority = 4)
+    @Test(priority = 5)
     public void SubmitDeclaration(){
         reviewDeclarationSteps.submitDeclaration();
+        confirmationSteps.validateSuccessMessage();
+
     }
 
 

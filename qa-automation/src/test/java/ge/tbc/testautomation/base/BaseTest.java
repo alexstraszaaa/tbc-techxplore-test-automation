@@ -1,9 +1,7 @@
 package ge.tbc.testautomation.base;
 
 import com.microsoft.playwright.*;
-import ge.tbc.testautomation.steps.AccountSteps;
-import ge.tbc.testautomation.steps.DeclarationDetailsSteps;
-import ge.tbc.testautomation.steps.ReviewDeclarationSteps;
+import ge.tbc.testautomation.steps.*;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
@@ -16,14 +14,19 @@ public class BaseTest {
     protected AccountSteps accountSteps;
     protected DeclarationDetailsSteps declarationDetailsSteps;
     protected ReviewDeclarationSteps reviewDeclarationSteps;
+    protected ConfirmationSteps confirmationSteps;
+    protected TemplatesSteps templatesSteps;
 
     @BeforeClass
     public void setup() {
         playwright = Playwright.create();
 
+        boolean headless = Boolean.parseBoolean(
+                System.getenv().getOrDefault("HEADLESS", "false")
+        );
+
         browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions()
-                        .setHeadless(false)
+                new BrowserType.LaunchOptions().setHeadless(headless)
         );
 
         context = browser.newContext();
@@ -34,6 +37,8 @@ public class BaseTest {
         accountSteps = new AccountSteps(page);
         declarationDetailsSteps = new DeclarationDetailsSteps(page);
         reviewDeclarationSteps = new ReviewDeclarationSteps(page);
+        confirmationSteps = new ConfirmationSteps(page);
+        templatesSteps = new TemplatesSteps(page);
 
     }
 

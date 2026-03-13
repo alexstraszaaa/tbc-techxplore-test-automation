@@ -4,6 +4,8 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.SelectOption;
 import ge.tbc.testautomation.pages.DeclarationDetailsPage;
+import ge.tbc.testautomation.utils.CurrencyUtils;
+import org.testng.Assert;
 
 public class DeclarationDetailsSteps {
     DeclarationDetailsPage declarationDetailsPage;
@@ -58,4 +60,33 @@ public class DeclarationDetailsSteps {
         declarationDetailsPage.continueToReviewPageButton.click();
         return this;
     }
+
+    public double getRevenue() {
+        String value = declarationDetailsPage.totalRevenue.inputValue();
+        return CurrencyUtils.parseMoney(value);
+    }
+
+    public double getExpenses() {
+        String value = declarationDetailsPage.totalExpenses.inputValue();
+        return CurrencyUtils.parseMoney(value);
+    }
+
+    public double getNetProfit() {
+        String value = declarationDetailsPage.netProfit.inputValue();
+        return CurrencyUtils.parseMoney(value);
+    }
+
+    public DeclarationDetailsSteps validateNetProfitCalculation(){
+
+        double revenue = getRevenue();
+        double expenses = getExpenses();
+        double actualNetProfit = getNetProfit();
+
+        double expectedNetProfit = revenue - expenses;
+
+        Assert.assertEquals(actualNetProfit, expectedNetProfit);
+
+        return this;
+    }
+
 }
