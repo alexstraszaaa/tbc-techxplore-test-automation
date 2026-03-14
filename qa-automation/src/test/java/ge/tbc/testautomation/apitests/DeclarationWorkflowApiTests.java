@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 
 @Epic("Declarations API")
 @Feature("Declaration Workflow")
+@Test(groups = {"E2E - Declaration Workflow - (G1-T11)"})
 public class DeclarationWorkflowApiTests extends BaseTest {
 
     private final DeclarationSteps declarationSteps = new DeclarationSteps();

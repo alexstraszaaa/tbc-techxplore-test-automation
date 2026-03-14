@@ -13,9 +13,12 @@ public class BaseTest {
 
     protected AccountSteps accountSteps;
     protected DeclarationDetailsSteps declarationDetailsSteps;
-    protected ReviewDeclarationSteps reviewDeclarationSteps;
+    protected ManualsSteps manualsSteps;
     protected ConfirmationSteps confirmationSteps;
     protected TemplatesSteps templatesSteps;
+    protected NewDeclarationPeriodSteps newDeclarationPeriodSteps;
+    protected LoginSteps loginSteps;
+    protected TaxSteps taxSteps;
 
     @BeforeClass
     public void setup() {
@@ -33,9 +36,18 @@ public class BaseTest {
 
         accountSteps = new AccountSteps(page);
         declarationDetailsSteps = new DeclarationDetailsSteps(page);
-        reviewDeclarationSteps = new ReviewDeclarationSteps(page);
+        manualsSteps = new ManualsSteps(page);
         confirmationSteps = new ConfirmationSteps(page);
         templatesSteps = new TemplatesSteps(page);
+        newDeclarationPeriodSteps = new NewDeclarationPeriodSteps(page);
+        loginSteps = new LoginSteps(page);
+        taxSteps = new TaxSteps(page);
+
+
+        loginSteps.signIn();
+
+
+
 
     }
 

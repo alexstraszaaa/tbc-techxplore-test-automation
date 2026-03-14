@@ -7,15 +7,15 @@ import com.microsoft.playwright.options.AriaRole;
 
 public class AccountPage {
     public Locator startDeclarationButton,
-                   declarationHistoryButton,
+                   payTaxButton,
                    manageTemplatesButton;
 
 
     public AccountPage(Page page) {
         this.startDeclarationButton = page.getByRole(AriaRole.BUTTON,
                 new Page.GetByRoleOptions().setName(" Start Declaration"));
-
-        this.declarationHistoryButton = page.getByText("Declaration History");
+        this.payTaxButton = page.getByRole(AriaRole.BUTTON,
+                new Page.GetByRoleOptions().setName(" Pay Tax "));
         this.manageTemplatesButton = page.getByText("Manage Templates");
     }
 

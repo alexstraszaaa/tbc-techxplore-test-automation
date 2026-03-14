@@ -22,6 +22,6 @@ public class AuthSteps {
                         .extract()
                         .as(AuthResponse.class);
 
-        return response.getAccessToken();
+        return response.accessToken();
     }
 }

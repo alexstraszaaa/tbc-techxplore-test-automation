@@ -12,5 +12,11 @@ public class Constants {
             "/api/Auth/login";
 
 
+    public static final String MONTH_DESIRED = "September";
+    public static final String YEAR_DESIRED = "2028";
+    public static final String CONFIRM_SUCCESS_ERROR = "Success message is not displayed";
+    public static final String CONFIRM_PAYMENT_ERROR = "Successful Payment message is not displayed";
+
+
 
 }

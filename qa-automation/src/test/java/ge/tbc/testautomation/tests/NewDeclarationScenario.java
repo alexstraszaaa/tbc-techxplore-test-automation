@@ -1,46 +1,49 @@
 package ge.tbc.testautomation.tests;
 
 import ge.tbc.testautomation.base.BaseTest;
+import ge.tbc.testautomation.data.Constants;
 import org.testng.annotations.Test;
+import io.qameta.allure.*;
 
+
+@Epic("Declarations")
+@Feature("Create New Declaration")
+@Story("User creates and submits a new declaration")
+@Test(groups = {"E2E - Start new declaration - (G1-T2)"})
 public class NewDeclarationScenario extends BaseTest {
 
     @Test(priority = 1)
+    @Description("User starts a new declaration from the account dashboard")
+    @Severity(SeverityLevel.CRITICAL)
     public void startNewDeclaration (){
         accountSteps.clickStartDeclarationButton();
     }
 
     @Test(priority = 2)
-    public void fillDeclarationInformation(){
-        declarationDetailsSteps.fillBusinessName("AN")
-                .fillTaxID("12345678901")
-                .fillTotalRevenue("10000")
-                .fillTotalExpenses("4000")
-                .fillVatCollected("1800")
-                .fillVatPaid("400")
-                .validateNetProfitCalculation()
-                .openDeclarationTypeDropdown()
-                .chooseDeclarationType("Monthly");
-
-        page.pause();
+    @Description("User selects declaration period (Month and Year)")
+    @Severity(SeverityLevel.CRITICAL)
+    public void selectDeclarationPeriod(){
+        newDeclarationPeriodSteps.openMonthDropdown()
+                .chooseDesiredMonth(Constants.MONTH_DESIRED)
+                .openYearDropDown()
+                .chooseDesiredYear(Constants.YEAR_DESIRED)
+                .continueToDetailsPage();
     }
 
+
     @Test(priority = 3)
-    public void navigateToReviewPage(){
-        declarationDetailsSteps.continueToReviewPage();
-        reviewDeclarationSteps.validateTotalPayableAmount();
+    @Description("User navigates to manuals page from declaration details")
+    @Severity(SeverityLevel.CRITICAL)
+    public void navigateToManualsPage(){
+        declarationDetailsSteps.continueToManuals();
     }
 
 
     @Test(priority = 4)
-    public void saveASTemplate() {
-        reviewDeclarationSteps.checkSaveAsTemplate();
-
-    }
-
-    @Test(priority = 5)
+    @Description("User submits the declaration and verifies success message")
+    @Severity(SeverityLevel.CRITICAL)
     public void SubmitDeclaration(){
-        reviewDeclarationSteps.submitDeclaration();
+        manualsSteps.submitDeclaration();
         confirmationSteps.validateSuccessMessage();
 
     }
